@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+}
+
+/* Bandes Noires Cinématiques */
+.black-bar {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background-color: black;
+    z-index: 9999;
+    transition: height 0.5s ease-in-out;
+}
+.black-bar.top { top: 0; }
+.black-bar.bottom { bottom: 0; }
+.black-bar.active { height: 10vh; }
+
+/* --- MODAL CONFIRMATION --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.modal-content {
+    background-color: #1a1a1a;
+    width: 500px;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.modal-text { font-size: 16px; color: #ccc; margin-bottom: 10px; }
+.modal-url { font-size: 18px; color: #45b6fe; font-weight: 600; margin-bottom: 20px; }
+.modal-desc { font-size: 13px; color: #777; line-height: 1.5; margin-bottom: 30px; }
+
+.btn-confirm {
+    width: 100%;
+    padding: 15px;
+    background-color: #1e56a0;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: background 0.2s;
+}
+.btn-confirm:hover { background-color: #2a6fcc; }
+
+.btn-cancel {
+    width: 100%;
+    padding: 15px;
+    background-color: transparent;
+    color: #999;
+    border: 1px solid #444;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-cancel:hover { border-color: #666; color: white; }
+
+/* --- MENU PERSONNEL --- */
+#menu-container {
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    width: 431px;
+    color: white;
+    user-select: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.header {
+    height: 100px;
+    position: relative;
+}
+
+.banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.subtitle-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.65); 
+    padding: 10px 15px;
+    margin-top: 5px;
+}
+
+.subtitle-bar .title { font-size: 13px; font-weight: 600; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); }
+.subtitle-bar .pagination { font-size: 13px; font-weight: 500; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8); }
+
+.items-list {
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(0, 0, 0, 0.45); 
+    padding: 10px;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: rgba(0, 0, 0, 0.5); 
+    border-left: 3px solid #45b6fe;
+    transition: background-color 0.1s;
+}
+
+.menu-item.active {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.item-label { font-size: 14px; font-weight: 500; }
+.right-label { font-size: 13px; color: #eeeeee; margin-right: 10px; }
+
+.arrow-box {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.arrow { font-size: 11px; color: #ffffff; }
+
+.description-box {
+    background-color: rgba(0, 0, 0, 0.7); 
+    margin-top: 5px;
+    padding: 12px 15px;
+    min-height: 40px;
+    border-radius: 0 0 12px 12px;
+}
+
+#description-text { font-size: 13px; line-height: 1.4; }
